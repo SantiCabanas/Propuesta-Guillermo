@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propuesta de Proyecto: Guillermo Meditation</title>
+    <style>
+        :root {
+            --bg-color: #FAFAFA;
+            --text-main: #2C3E50;
+            --text-light: #596A7A;
+            --accent: #7D9D8B; /* Sage Green */
+            --accent-light: #E8F0EB;
+            --border: #E0E6ED;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-main);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            font-weight: 300;
+        }
+
+        section {
+            background: #FFFFFF;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            color: var(--accent);
+            border-bottom: 2px solid var(--accent-light);
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        h3 {
+            font-size: 1.2rem;
+            color: var(--text-main);
+            margin-top: 25px;
+        }
+
+        ul {
+            color: var(--text-light);
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        .image-placeholder {
+            background-color: var(--accent-light);
+            border: 2px dashed var(--accent);
+            border-radius: 8px;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-weight: bold;
+            margin: 30px 0;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 20px;
+            border-left: 3px solid var(--accent);
+            padding-left: 20px;
+        }
+
+        .timeline-content h4 {
+            margin: 0 0 5px 0;
+            color: var(--text-main);
+        }
+        
+        .timeline-content p {
+            margin: 0;
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .pricing-box {
+            background-color: var(--accent-light);
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--accent);
+            margin: 10px 0;
+        }
+
+        .note {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            font-style: italic;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+
+        .tech-list {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .tech-list li {
+            background: var(--bg-color);
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            border: 1px solid var(--border);
+        }
+
+        .tech-list strong {
+            color: var(--text-main);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Guillermo Meditation</h1>
+        <div class="subtitle">From Side-Hustle to a High-Conversion Meditation Hub</div>
+    </header>
+
+    <section>
+        <h2>01. El Concepto Estratégico</h2>
+        <p>No vamos a construir solo una web; vamos a crear un <strong>sistema de ventas automático</strong>. Inspirándonos en los líderes del sector, el objetivo es eliminar la fricción:</p>
+        <ul>
+            <li><strong>Capturar:</strong> Sesión gratuita de introducción (bajo compromiso).</li>
+            <li><strong>Nutrir:</strong> Email marketing automatizado post-sesión.</li>
+            <li><strong>Convertir:</strong> Links de pago directo vía Stripe (sin carritos complicados).</li>
+        </ul>
+        
+        <div class="image-placeholder">
+            [MOCKUP PLACEHOLDER: Hero Section Design - Zen & Clean]
+        </div>
+    </section>
+
+    <section>
+        <h2>02. Tech Stack (The Engine)</h2>
+        <p>We will implement a robust, scalable, and easy-to-manage technical ecosystem:</p>
+        <ul class="tech-list">
+            <li><strong>1. Core Platform & Design:</strong> WordPress.org (Self-hosted) + Elementor Pro. Full ownership and drag-and-drop visual editing without coding.</li>
+            <li><strong>2. Booking & Virtual Classroom:</strong> Amelia (or Calendly) + Zoom Integration + Google Calendar API. Automated unique links and real-time availability sync.</li>
+            <li><strong>3. Sales & Payments (The LMC Model):</strong> Stripe + Stripe Payment Links. Sleek, direct checkout for each tier. (WooCommerce optional for future physical goods).</li>
+            <li><strong>4. Lead Nurturing & Email Marketing:</strong> MailerLite/Mailchimp. Triggered funnels: Confirmation -> Reminder -> Post-session Follow-up with payment links.</li>
+            <li><strong>5. Infrastructure:</strong> SiteGround/WP Engine + SSL. Managed hosting for high speed, daily backups, and top-tier security.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>03. Website Structure (Scope)</h2>
+        <p>La web se divide en páginas clave diseñadas para guiar al usuario hacia la reserva y la confianza:</p>
+        <ul>
+            <li><strong>Home Page:</strong> Focus on Social Proof. Hero section with clear value prop, "The Problem & Our Solution", About Us intro, Reviews, FAQ's, and the Free Meditation Guidance PDF (Lead Magnet).</li>
+            <li><strong>About Us:</strong> 3-4 sections detailing your story, qualifications, and personal approach.</li>
+            <li><strong>How to Learn / How we work:</strong> 3-4 sections explaining the process, the calendar for free sessions, and access to the Free PDF.</li>
+            <li><strong>Why Meditate?:</strong> Educational section and specific FAQ's.</li>
+            <li><strong>Calendar / Contact Us:</strong> Form for questions and direct booking management.</li>
+            <li><strong>Legal Pages:</strong> Privacy Policy, Cookies setup, Terms of Service & Purchase/Return policies (templates inspired by competitors).</li>
+        </ul>
+        
+        <div class="image-placeholder">
+            [MOCKUP PLACEHOLDER: Mobile View of the Booking Calendar]
+        </div>
+    </section>
+
+    <section>
+        <h2>04. Project Timeline</h2>
+        <p>Una hoja de ruta clara para lanzar tu proyecto con la máxima calidad:</p>
+        
+        <div class="timeline-item">
+            <div class="timeline-content">
+                <h4>Fase 1: Setup & Assets (1-2 semanas)</h4>
+                <p>Cerrar la arquitectura de la web, compra del dominio y selección/generación del web media (imágenes/fotos).</p>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-content">
+                <h4>Fase 2: First Draft (2-3 semanas)</h4>
+                <p>Desarrollo del primer borrador web funcional con diseño y copy integrado.</p>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-content">
+                <h4>Fase 3: Feedback (1 semana)</h4>
+                <p>Revisión conjunta del borrador y recopilación de ajustes necesarios.</p>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-content">
+                <h4>Fase 4: Refinement (1-2 semanas)</h4>
+                <p>Aplicación del feedback y pulido final de diseño y usabilidad.</p>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-content">
+                <h4>Fase 5: Tech & Launch (2-3 semanas)</h4>
+                <p>On-site SEO, setup de automatización (Calendar & Emails), Tracking & Analytics, Integración de pagos (Stripe), Traducciones (Multi-idioma ENG/ESP), setup legal (Cookies/Privacidad), Optimización Mobile y test de rendimiento (Lighthouse).</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>05. Inversión y Plan de Pagos</h2>
+        <p>Queremos que este ecosistema sea rentable desde el primer día, dándote control total sin comisiones abusivas de terceros.</p>
+        
+        <div class="pricing-box">
+            <p style="margin:0; font-weight:bold; color:var(--text-main);">Inversión Total del Proyecto</p>
+            <div class="price">1.500€ <span style="font-size:1.2rem; color:var(--text-light);">+ IVA</span></div>
+            
+            <div style="text-align: left; margin-top: 20px;">
+                <strong>Plan de Pagos (50/50):</strong>
+                <ul style="margin-top: 10px;">
+                    <li><strong>750€ + IVA:</strong> Al inicio del proyecto (Reserva y Fase 1).</li>
+                    <li><strong>750€ + IVA:</strong> Previo al lanzamiento final (Fase 5 completada).</li>
+                </ul>
+            </div>
+            
+            <div class="note">
+                <strong>Nota sobre fotografía:</strong> El presupuesto no incluye sesión de fotos profesional. Empezaremos guiándote para hacer fotos de alta calidad con iPhone. Si el negocio lo requiere más adelante, podemos organizar un photoshoot profesional (aprox. 500€ + IVA).<br><br>
+                <strong>Exclusiones:</strong> No incluye estudio SEO de competencia avanzado ni la creación de las páginas de blog/recursos ("Listen, Watch & Read" / "For Meditators"). Conexión de dominio incluida (el cliente asume el coste de compra del dominio y hosting).
+            </div>
+        </div>
+    </section>
+
+</div>
+
+</body>
+</html>
