@@ -16,12 +16,12 @@
             --border: #E5E5E5;
             --card-bg: #FFFFFF;
             
-            /* Paleta monocromática para la barra de carga */
-            --color-1: #000000; 
-            --color-2: #333333; 
-            --color-3: #666666; 
-            --color-4: #999999; 
-            --color-5: #CCCCCC; 
+            /* Colores diferenciados para el presupuesto */
+            --color-1: #4F46E5; /* Indigo */
+            --color-2: #10B981; /* Esmeralda */
+            --color-3: #8B5CF6; /* Púrpura */
+            --color-4: #F59E0B; /* Ámbar */
+            --color-5: #EF4444; /* Rojo */
         }
 
         html {
@@ -99,7 +99,7 @@
 
         .hero h1 {
             font-size: 3rem;
-            font-weight: 600; /* Semibold en lugar de bold */
+            font-weight: 600; 
             color: var(--text-main);
             margin-bottom: 15px;
             letter-spacing: -1px;
@@ -151,6 +151,16 @@
             margin-bottom: 12px;
             border: 1px solid var(--border);
         }
+        
+        .tech-disclaimer {
+            background: #F3F4F6;
+            padding: 20px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-top: 20px;
+            border-left: 4px solid var(--text-main);
+        }
 
         /* --- TABS INTERACTIVOS (ESTRUCTURA WEB) --- */
         .tabs-wrapper {
@@ -172,7 +182,7 @@
             border: 1px solid var(--border);
             border-radius: 8px;
             padding: 30px;
-            min-height: 250px;
+            min-height: 300px;
         }
 
         .tabs-title {
@@ -182,11 +192,20 @@
             color: var(--text-main);
             margin-bottom: 15px;
         }
+        
+        .tabs-subtitle {
+            font-weight: 400;
+            color: #888;
+            font-size: 0.8rem;
+            font-family: 'Inter', sans-serif;
+            display: block;
+            margin-top: 2px;
+        }
 
         .tab-btn {
             background: transparent;
             border: 1px solid var(--border);
-            padding: 15px 20px;
+            padding: 12px 20px;
             text-align: left;
             border-radius: 8px;
             cursor: pointer;
@@ -246,17 +265,24 @@
             font-size: 0.95rem;
         }
 
-        /* --- TIMELINE INTERACTIVO --- */
+        /* --- TIMELINE INTERACTIVO (Más amplio y limpio) --- */
+        #timeline {
+            max-width: 1100px;
+            margin: 0 auto 40px auto;
+            background: #FFFFFF;
+            padding: 60px;
+        }
+
         .timeline-wrapper {
-            padding: 40px 0;
+            padding: 60px 0;
             position: relative;
         }
 
         .timeline-track {
             position: absolute;
             top: 50%;
-            left: 5%;
-            right: 5%;
+            left: 2%;
+            right: 2%;
             height: 2px;
             background: var(--border);
             transform: translateY(-50%);
@@ -275,6 +301,7 @@
             text-align: center;
             cursor: default;
             transition: transform 0.3s ease;
+            padding: 0 10px;
         }
 
         .step:hover {
@@ -282,14 +309,15 @@
         }
 
         .step-desc {
-            font-size: 0.85rem;
+            font-size: 0.95rem; /* Letra un poco más grande */
             color: var(--text-light);
-            margin-bottom: 15px;
-            height: 70px; 
+            margin-bottom: 25px;
+            height: 80px; 
             display: flex;
             align-items: flex-end;
             justify-content: center;
             transition: color 0.3s ease;
+            line-height: 1.4;
         }
 
         .step:hover .step-desc {
@@ -298,12 +326,12 @@
         }
 
         .step-dot {
-            width: 16px;
-            height: 16px;
+            width: 18px;
+            height: 18px;
             background: #E5E5E5;
             border-radius: 50%;
             margin: 0 auto;
-            border: 4px solid var(--card-bg);
+            border: 5px solid var(--card-bg);
             box-sizing: content-box;
             transition: all 0.3s ease;
         }
@@ -315,8 +343,8 @@
         }
 
         .step-week {
-            margin-top: 15px;
-            font-size: 0.8rem;
+            margin-top: 25px;
+            font-size: 0.85rem;
             font-weight: 600;
             color: var(--text-main);
             text-transform: uppercase;
@@ -385,20 +413,28 @@
 
         .progress-bar {
             display: flex;
-            height: 12px;
-            border-radius: 6px;
+            height: 14px;
+            border-radius: 7px;
             overflow: hidden;
             margin-bottom: 30px;
-            cursor: pointer;
         }
 
         .bar-segment {
             height: 100%;
-            transition: opacity 0.3s ease;
+            transition: opacity 0.3s ease, filter 0.3s ease;
         }
 
-        .progress-bar:hover .bar-segment { opacity: 0.3; }
-        .progress-bar .bar-segment:hover { opacity: 1; }
+        /* Estado atenuado cuando se hace hover en la barra entera o via JS */
+        .progress-bar.dimmed .bar-segment {
+            opacity: 0.2;
+            filter: grayscale(80%);
+        }
+
+        /* Excepción para el segmento activo */
+        .progress-bar.dimmed .bar-segment.active {
+            opacity: 1;
+            filter: grayscale(0%);
+        }
 
         .legend {
             display: grid;
@@ -413,6 +449,14 @@
             font-size: 0.85rem;
             font-weight: 500;
             color: var(--text-main);
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 4px;
+            transition: background 0.3s ease;
+        }
+
+        .legend-item:hover {
+            background: #EAEAEA;
         }
 
         .legend-dot {
@@ -453,35 +497,8 @@
         }
 
         /* --- FOOTER MAIN --- */
-        .pre-footer {
-            background: #1A1A1A;
-            color: #999;
-            padding: 40px 50px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.85rem;
-            border-bottom: 1px solid #333;
-        }
-
-        .pre-footer .links {
-            display: flex;
-            gap: 20px;
-            flex-wrap: wrap;
-        }
-
-        .pre-footer a {
-            color: #CCCCCC;
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-
-        .pre-footer a:hover {
-            color: #FFFFFF;
-        }
-
         footer {
-            background: #0B0F19; /* Fondo oscuro estilo captura */
+            background: #0B0F19; 
             color: #8892B0;
             text-align: center;
             padding: 60px 20px;
@@ -504,7 +521,6 @@
             font-size: 0.85rem;
             text-transform: uppercase;
             letter-spacing: 2px;
-            color: #64FFDA; /* Un toque sutil opcional, lo dejo en gris claro para mantener la paleta */
             color: #8892B0;
         }
     </style>
@@ -523,31 +539,35 @@
     </nav>
 </header>
 
-<div class="container">
+<div class="container" style="padding-bottom: 0;">
     <div class="hero">
         <h1>Propuesta de desarrollo web para Guillermo</h1>
     </div>
 
     <section id="concepto">
         <h2>Concepto Estratégico</h2>
-        <p>No vamos a construir solo una web; vamos a crear un <strong>sistema de ventas automático</strong>:</p>
+        <p>La intención es construir un <strong>sistema de ventas automático</strong>:</p>
         <ul>
             <li><strong>Capturar:</strong> Sesión gratuita de introducción.</li>
             <li><strong>Nutrir:</strong> Email marketing automatizado post-sesión.</li>
-            <li><strong>Convertir:</strong> Links de pago sencillos vía Stripe.</li>
+            <li><strong>Convertir:</strong> Links de pago vía Stripe.</li>
         </ul>
     </section>
 
     <section id="tech">
         <h2>Tech Stack</h2>
-        <p>Implementaremos un ecosistema técnico robusto, escalable y muy fácil de gestionar:</p>
+        <p>Implementaremos un ecosistema técnico robusto pero fácil de gestionar:</p>
         <ul class="tech-list">
-            <li><strong>1. Plataforma Base y Diseño:</strong> WordPress.org (Self-hosted) + Elementor Pro. Control total sobre el contenido y edición visual con la ayuda de código (JavaScript & CSS).</li>
+            <li><strong>1. Plataforma Base y Diseño:</strong> WordPress.org (Self-hosted) + Elementor Pro. Control sencillo sobre el contenido, calendario, emails, pagos y edición visual con la ayuda de código (JavaScript & CSS) para animaciones y transiciones de alto nivel.</li>
             <li><strong>2. Calendario:</strong> Estudiaremos la integración más sencilla y rentable. Por ejemplo Amelia o Calendly para calendario y Zoom, Microsoft Teams o Google Meets para las sesiones.</li>
             <li><strong>3. Ventas y Pagos:</strong> Enlaces de Pago de Stripe. Proceso de compra directo y seguro. (WooCommerce puede ser otra opción).</li>
             <li><strong>4. Email Marketing y Funnel:</strong> MailerLite o Mailchimp. Disparadores automáticos: Confirmación + Link Zoom &rarr; Recordatorio 24h antes &rarr; Email de seguimiento post-sesión con el enlace de pago.</li>
             <li><strong>5. Infraestructura:</strong> Hosting especializado (SiteGround o WP Engine) + Certificado SSL (HTTPS) para máxima velocidad, copias de seguridad diarias y seguridad.</li>
         </ul>
+        
+        <div class="tech-disclaimer">
+            <strong>Nota sobre la gestión del sistema:</strong> Los correos automáticos descritos están planteados para cubrir el proceso de la primera sesión gratuita y la compra inicial. Aun así, será necesario llevar un control manual (por ejemplo, con un Excel sencillo) de los clientes que han pagado y el seguimiento de las sesiones realizadas. Se puede desarrollar más adelante un sistema integral para los cursos, pero requeriría definir previamente la estructura operativa (si son sesiones personales, en grupo, fechas fijas, etc.).
+        </div>
     </section>
 
     <section id="estructura">
@@ -555,18 +575,31 @@
         
         <div class="tabs-wrapper">
             <div class="tabs-left">
-                <div class="tabs-title">Páginas (haz click para desplegar las secciones)</div>
-                <button class="tab-btn active" onclick="openTab(event, 'tab-home')">Inicio (Home)</button>
+                <div class="tabs-title">
+                    Páginas 
+                    <span class="tabs-subtitle">(haz click para desplegar las secciones)</span>
+                </div>
+                <button class="tab-btn active" onclick="openTab(event, 'tab-header')">Header (Navegación)</button>
+                <button class="tab-btn" onclick="openTab(event, 'tab-home')">Inicio (Home)</button>
                 <button class="tab-btn" onclick="openTab(event, 'tab-about')">Sobre Nosotros</button>
                 <button class="tab-btn" onclick="openTab(event, 'tab-how')">Cómo Funciona</button>
                 <button class="tab-btn" onclick="openTab(event, 'tab-why')">Por qué Meditar</button>
                 <button class="tab-btn" onclick="openTab(event, 'tab-contact')">Calendario / Contacto</button>
+                <button class="tab-btn" onclick="openTab(event, 'tab-footer')">Footer (Pie de página)</button>
             </div>
             
             <div class="tabs-right">
                 <div class="tabs-title">Secciones de Página</div>
                 
-                <div id="tab-home" class="tab-content active">
+                <div id="tab-header" class="tab-content active">
+                    <ul>
+                        <li><strong>Logo:</strong> Identidad visual a la izquierda.</li>
+                        <li><strong>Menú de Navegación:</strong> Enlaces a cada sección principal alineados a la derecha.</li>
+                        <li><strong>Call to Action (Opcional):</strong> Botón fijo de "Reservar sesión" para alta conversión.</li>
+                    </ul>
+                </div>
+
+                <div id="tab-home" class="tab-content">
                     <ul>
                         <li><strong>Hero Section:</strong> Propuesta de valor clara + Botón "Reserva tu sesión gratuita".</li>
                         <li><strong>El Problema y la Solución:</strong> Introducción al método de Guillermo.</li>
@@ -607,6 +640,15 @@
                         <li>Gestión directa de disponibilidad y reservas.</li>
                     </ul>
                 </div>
+
+                <div id="tab-footer" class="tab-content">
+                    <ul>
+                        <li><strong>Logo & Branding.</strong></li>
+                        <li><strong>Redes Sociales:</strong> Links a perfiles (Instagram, LinkedIn, etc.).</li>
+                        <li><strong>Legal:</strong> Enlaces a Política de Privacidad, Cookies, Política de Compra, Devoluciones y Términos.</li>
+                        <li><strong>Contacto Directo:</strong> Email corporativo y enlace directo a WhatsApp.</li>
+                    </ul>
+                </div>
             </div>
         </div>
 
@@ -615,49 +657,51 @@
             <p>Configuración On-site SEO, Optimización Mobile, Traducciones (ENG/ESP) y configuración técnica de Políticas de Privacidad y Cookies.</p>
         </div>
     </section>
+</div>
 
-    <section id="timeline">
-        <h2>Timeline del Proyecto</h2>
-        <div class="timeline-wrapper">
-            <div class="timeline-track"></div>
-            <div class="timeline-steps">
-                
-                <div class="step">
-                    <div class="step-desc">Arquitectura web, dominio, assets (fotos) y Logo</div>
-                    <div class="step-dot"></div>
-                    <div class="step-week">SEM 1-2</div>
-                </div>
-
-                <div class="step">
-                    <div class="step-desc">Desarrollo del primer borrador web</div>
-                    <div class="step-dot"></div>
-                    <div class="step-week">SEM 3-5</div>
-                </div>
-
-                <div class="step">
-                    <div class="step-desc">Revisión conjunta y recopilación de ajustes</div>
-                    <div class="step-dot"></div>
-                    <div class="step-week">SEM 6</div>
-                </div>
-
-                <div class="step">
-                    <div class="step-desc">Aplicación de feedback y refinamiento visual</div>
-                    <div class="step-dot"></div>
-                    <div class="step-week">SEM 7-8</div>
-                </div>
-
-                <div class="step">
-                    <div class="step-desc">SEO, automatizaciones, pagos, multi-idioma, testeo final y Analytics</div>
-                    <div class="step-dot"></div>
-                    <div class="step-week">SEM 9-11</div>
-                </div>
-
+<section id="timeline">
+    <h2 style="text-align: center; border:none; margin-bottom: 20px;">Timeline del Proyecto</h2>
+    <div class="timeline-wrapper">
+        <div class="timeline-track"></div>
+        <div class="timeline-steps">
+            
+            <div class="step">
+                <div class="step-desc">Arquitectura web, dominio, assets (fotos) y Logo</div>
+                <div class="step-dot"></div>
+                <div class="step-week">SEM 1-2</div>
             </div>
-        </div>
-    </section>
 
+            <div class="step">
+                <div class="step-desc">Desarrollo del primer borrador web</div>
+                <div class="step-dot"></div>
+                <div class="step-week">SEM 3-5</div>
+            </div>
+
+            <div class="step">
+                <div class="step-desc">Revisión conjunta y recopilación de ajustes</div>
+                <div class="step-dot"></div>
+                <div class="step-week">SEM 6</div>
+            </div>
+
+            <div class="step">
+                <div class="step-desc">Aplicación de feedback y refinamiento visual</div>
+                <div class="step-dot"></div>
+                <div class="step-week">SEM 7-8</div>
+            </div>
+
+            <div class="step">
+                <div class="step-desc">SEO, automatizaciones, pagos, multi-idioma, testeo final y Analytics</div>
+                <div class="step-dot"></div>
+                <div class="step-week">SEM 9-11</div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<div class="container" style="padding-top: 0;">
     <section id="inversion" style="background: transparent; border: none; padding: 0;">
-        <h2 style="padding-left: 20px; margin-top: 40px; border: none;">Presupuesto del Proyecto</h2>
+        <h2 style="padding-left: 20px; margin-top: 10px; border: none;">Presupuesto del Proyecto</h2>
         
         <div class="pricing-card">
             <div class="pricing-top">
@@ -674,20 +718,30 @@
             <div class="pricing-bottom">
                 <div class="pricing-bottom-title">Distribución de carga de trabajo (Pasa el ratón)</div>
                 
-                <div class="progress-bar">
-                    <div class="bar-segment" style="width: 25%; background-color: var(--color-1);"></div>
-                    <div class="bar-segment" style="width: 30%; background-color: var(--color-2);"></div>
-                    <div class="bar-segment" style="width: 15%; background-color: var(--color-3);"></div>
-                    <div class="bar-segment" style="width: 20%; background-color: var(--color-4);"></div>
-                    <div class="bar-segment" style="width: 10%; background-color: var(--color-5);"></div>
+                <div class="progress-bar" id="main-progress-bar">
+                    <div class="bar-segment" id="seg-1" style="width: 25%; background-color: var(--color-1);"></div>
+                    <div class="bar-segment" id="seg-2" style="width: 30%; background-color: var(--color-2);"></div>
+                    <div class="bar-segment" id="seg-3" style="width: 15%; background-color: var(--color-3);"></div>
+                    <div class="bar-segment" id="seg-4" style="width: 20%; background-color: var(--color-4);"></div>
+                    <div class="bar-segment" id="seg-5" style="width: 10%; background-color: var(--color-5);"></div>
                 </div>
 
                 <div class="legend">
-                    <div class="legend-item"><div class="legend-dot" style="background-color: var(--color-1);"></div> Diseño, Arquitectura & Logo</div>
-                    <div class="legend-item"><div class="legend-dot" style="background-color: var(--color-2);"></div> Borrador & Desarrollo Base</div>
-                    <div class="legend-item"><div class="legend-dot" style="background-color: var(--color-3);"></div> Rondas de Feedback</div>
-                    <div class="legend-item"><div class="legend-dot" style="background-color: var(--color-4);"></div> Automatizaciones & Pagos</div>
-                    <div class="legend-item"><div class="legend-dot" style="background-color: var(--color-5);"></div> SEO, Analytics & Lanzamiento</div>
+                    <div class="legend-item" onmouseenter="focusSegment(1)" onmouseleave="resetSegments()">
+                        <div class="legend-dot" style="background-color: var(--color-1);"></div> Diseño, Arquitectura & Logo
+                    </div>
+                    <div class="legend-item" onmouseenter="focusSegment(2)" onmouseleave="resetSegments()">
+                        <div class="legend-dot" style="background-color: var(--color-2);"></div> Borrador & Desarrollo Base
+                    </div>
+                    <div class="legend-item" onmouseenter="focusSegment(3)" onmouseleave="resetSegments()">
+                        <div class="legend-dot" style="background-color: var(--color-3);"></div> Rondas de Feedback
+                    </div>
+                    <div class="legend-item" onmouseenter="focusSegment(4)" onmouseleave="resetSegments()">
+                        <div class="legend-dot" style="background-color: var(--color-4);"></div> Automatizaciones & Pagos
+                    </div>
+                    <div class="legend-item" onmouseenter="focusSegment(5)" onmouseleave="resetSegments()">
+                        <div class="legend-dot" style="background-color: var(--color-5);"></div> SEO, Analytics & Lanzamiento
+                    </div>
                 </div>
 
                 <div class="payment-plan">
@@ -705,7 +759,7 @@
         <h2 class="poppins">Disclaimer & Condiciones</h2>
         <p>Para garantizar la fluidez del proyecto, es importante tener en cuenta las siguientes consideraciones sobre el alcance del mismo:</p>
         <ul>
-            <li><strong>Textos Legales:</strong> Nosotros plasmamos la estructura, pero no redactamos ni creamos las políticas legales. Lo más fácil es copiar/adaptar las de la competencia. Esto incluye: Política de Compras, Política de Devoluciones y Términos de Servicio & Aviso Legal.</li>
+            <li><strong>Textos Legales:</strong> Nosotros plasmamos la estructura, pero no redactamos ni creamos las políticas legales (aunque sí configuramos las políticas de cookies y privacidad). Lo más fácil es copiar/adaptar las de la competencia. Esto incluye: Política de Compras, Política de Devoluciones y Términos de Servicio & Aviso Legal.</li>
             <li><strong>Páginas Excluidas:</strong> Este presupuesto no incluye el desarrollo de páginas tipo blog/recursos como la página <em>"Listen, Watch & Read"</em> o la página <em>"For Meditators"</em> del London Meditation Centre.</li>
             <li><strong>Fotografía:</strong> No incluye photoshoot profesional (el coste aproximado sería de 400€-500€ + IVA). Podríamos empezar con fotos hechas por vosotros (si conocéis a alguien con cámara profesional o con un buen iPhone), y luego actualizar la web con un photoshoot. Aunque recomendamos lanzar la web con un photoshoot profesional.</li>
             <li><strong>SEO Estratégico:</strong> No incluye un estudio avanzado de competencia SEO (ej. análisis de búsquedas en Google en España para el nicho de meditación). Sí incluye el SEO técnico básico en la web (On-site).</li>
@@ -715,29 +769,14 @@
     </section>
 </div>
 
-<div class="pre-footer">
-    <div class="logo-footer">
-        <strong class="poppins" style="color:#FFF;">Loop Development</strong>
-    </div>
-    <div class="links">
-        <a href="#">Privacidad</a>
-        <a href="#">Cookies</a>
-        <a href="#">Términos</a>
-        <a href="#">Política de Compra</a>
-        <a href="#">Devoluciones</a>
-        <a href="#">Contacto</a>
-        <a href="#">WhatsApp</a>
-    </div>
-</div>
-
 <footer>
     <p>Propuesta preparada para <strong>Guillermo</strong> por <strong>Loop Development</strong>.</p>
     <div class="subtext">16 de Marzo de 2026</div>
 </footer>
 
 <script>
+    // Lógica para las pestañas
     function openTab(evt, tabName) {
-        // Ocultar todo el contenido de las pestañas
         var i, tabcontent, tablinks;
         tabcontent = document.getElementsByClassName("tab-content");
         for (i = 0; i < tabcontent.length; i++) {
@@ -745,16 +784,34 @@
             tabcontent[i].classList.remove("active");
         }
 
-        // Quitar la clase "active" de todos los botones
         tablinks = document.getElementsByClassName("tab-btn");
         for (i = 0; i < tablinks.length; i++) {
             tablinks[i].classList.remove("active");
         }
 
-        // Mostrar la pestaña actual y añadir "active" al botón que abrió la pestaña
         document.getElementById(tabName).style.display = "block";
-        document.getElementById(tabName).classList.add("active");
+        setTimeout(() => {
+            document.getElementById(tabName).classList.add("active");
+        }, 10);
+        
         evt.currentTarget.classList.add("active");
+    }
+
+    // Lógica interactiva para la barra de presupuesto
+    const progressBar = document.getElementById('main-progress-bar');
+    
+    function focusSegment(id) {
+        progressBar.classList.add('dimmed');
+        const activeSegment = document.getElementById('seg-' + id);
+        if(activeSegment) {
+            activeSegment.classList.add('active');
+        }
+    }
+
+    function resetSegments() {
+        progressBar.classList.remove('dimmed');
+        const segments = document.querySelectorAll('.bar-segment');
+        segments.forEach(seg => seg.classList.remove('active'));
     }
 </script>
 
