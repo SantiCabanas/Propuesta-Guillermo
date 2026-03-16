@@ -309,7 +309,7 @@
         }
 
         .step-desc {
-            font-size: 0.95rem; /* Letra un poco más grande */
+            font-size: 0.95rem; 
             color: var(--text-light);
             margin-bottom: 25px;
             height: 80px; 
@@ -421,7 +421,8 @@
 
         .bar-segment {
             height: 100%;
-            transition: opacity 0.3s ease, filter 0.3s ease;
+            transition: opacity 0.3s ease, filter 0.3s ease, transform 0.3s ease;
+            cursor: pointer;
         }
 
         /* Estado atenuado cuando se hace hover en la barra entera o via JS */
@@ -450,13 +451,15 @@
             font-weight: 500;
             color: var(--text-main);
             cursor: pointer;
-            padding: 5px;
+            padding: 5px 8px;
             border-radius: 4px;
-            transition: background 0.3s ease;
+            transition: background 0.3s ease, font-weight 0.3s ease;
         }
 
-        .legend-item:hover {
+        /* Estado activo de la leyenda mediante JS */
+        .legend-item.active {
             background: #EAEAEA;
+            font-weight: 600;
         }
 
         .legend-dot {
@@ -464,6 +467,7 @@
             height: 10px;
             border-radius: 50%;
             margin-right: 10px;
+            flex-shrink: 0;
         }
 
         .payment-plan {
@@ -575,21 +579,22 @@
         
         <div class="tabs-wrapper">
             <div class="tabs-left">
-                <div class="tabs-title">
+                <div class="tabs-title" style="margin-bottom: 5px;">
                     Páginas 
-                    <span class="tabs-subtitle">(haz click para desplegar las secciones)</span>
                 </div>
-                <button class="tab-btn active" onclick="openTab(event, 'tab-header')">Header (Navegación)</button>
-                <button class="tab-btn" onclick="openTab(event, 'tab-home')">Inicio (Home)</button>
-                <button class="tab-btn" onclick="openTab(event, 'tab-about')">Sobre Nosotros</button>
-                <button class="tab-btn" onclick="openTab(event, 'tab-how')">Cómo Funciona</button>
-                <button class="tab-btn" onclick="openTab(event, 'tab-why')">Por qué Meditar</button>
-                <button class="tab-btn" onclick="openTab(event, 'tab-contact')">Calendario / Contacto</button>
-                <button class="tab-btn" onclick="openTab(event, 'tab-footer')">Footer (Pie de página)</button>
+                <span class="tabs-subtitle" style="color: #999; margin-bottom: 15px; font-weight: 400;">(haz click para desplegar las secciones)</span>
+                
+                <button class="tab-btn active" onclick="openTab(event, 'tab-header', 'Secciones de Header')">Header (Menú fijo de arriba)</button>
+                <button class="tab-btn" onclick="openTab(event, 'tab-home', 'Secciones de Página')">Inicio (Home)</button>
+                <button class="tab-btn" onclick="openTab(event, 'tab-about', 'Secciones de Página')">Sobre Nosotros</button>
+                <button class="tab-btn" onclick="openTab(event, 'tab-how', 'Secciones de Página')">Cómo Funciona</button>
+                <button class="tab-btn" onclick="openTab(event, 'tab-why', 'Secciones de Página')">Por qué Meditar</button>
+                <button class="tab-btn" onclick="openTab(event, 'tab-contact', 'Secciones de Página')">Calendario / Contacto</button>
+                <button class="tab-btn" onclick="openTab(event, 'tab-footer', 'Secciones de Página')">Footer (Pie de página)</button>
             </div>
             
             <div class="tabs-right">
-                <div class="tabs-title">Secciones de Página</div>
+                <div class="tabs-title" id="dynamic-tab-title">Secciones de Header</div>
                 
                 <div id="tab-header" class="tab-content active">
                     <ul>
@@ -601,7 +606,7 @@
 
                 <div id="tab-home" class="tab-content">
                     <ul>
-                        <li><strong>Hero Section:</strong> Propuesta de valor clara + Botón "Reserva tu sesión gratuita".</li>
+                        <li><strong>Hero Section/Sección Inicial:</strong> Propuesta de valor clara + Botón "Reserva tu sesión gratuita".</li>
                         <li><strong>El Problema y la Solución:</strong> Introducción al método de Guillermo.</li>
                         <li><strong>About Us:</strong> Breve introducción personal.</li>
                         <li><strong>Cualificaciones:</strong> Autoridad y experiencia.</li>
@@ -719,27 +724,27 @@
                 <div class="pricing-bottom-title">Distribución de carga de trabajo (Pasa el ratón)</div>
                 
                 <div class="progress-bar" id="main-progress-bar">
-                    <div class="bar-segment" id="seg-1" style="width: 25%; background-color: var(--color-1);"></div>
-                    <div class="bar-segment" id="seg-2" style="width: 30%; background-color: var(--color-2);"></div>
-                    <div class="bar-segment" id="seg-3" style="width: 15%; background-color: var(--color-3);"></div>
-                    <div class="bar-segment" id="seg-4" style="width: 20%; background-color: var(--color-4);"></div>
-                    <div class="bar-segment" id="seg-5" style="width: 10%; background-color: var(--color-5);"></div>
+                    <div class="bar-segment" id="seg-1" style="width: 25%; background-color: var(--color-1);" onmouseenter="focusSegment(1)" onmouseleave="resetSegments()"></div>
+                    <div class="bar-segment" id="seg-2" style="width: 30%; background-color: var(--color-2);" onmouseenter="focusSegment(2)" onmouseleave="resetSegments()"></div>
+                    <div class="bar-segment" id="seg-3" style="width: 15%; background-color: var(--color-3);" onmouseenter="focusSegment(3)" onmouseleave="resetSegments()"></div>
+                    <div class="bar-segment" id="seg-4" style="width: 20%; background-color: var(--color-4);" onmouseenter="focusSegment(4)" onmouseleave="resetSegments()"></div>
+                    <div class="bar-segment" id="seg-5" style="width: 10%; background-color: var(--color-5);" onmouseenter="focusSegment(5)" onmouseleave="resetSegments()"></div>
                 </div>
 
                 <div class="legend">
-                    <div class="legend-item" onmouseenter="focusSegment(1)" onmouseleave="resetSegments()">
+                    <div class="legend-item" id="leg-1" onmouseenter="focusSegment(1)" onmouseleave="resetSegments()">
                         <div class="legend-dot" style="background-color: var(--color-1);"></div> Diseño, Arquitectura & Logo
                     </div>
-                    <div class="legend-item" onmouseenter="focusSegment(2)" onmouseleave="resetSegments()">
+                    <div class="legend-item" id="leg-2" onmouseenter="focusSegment(2)" onmouseleave="resetSegments()">
                         <div class="legend-dot" style="background-color: var(--color-2);"></div> Borrador & Desarrollo Base
                     </div>
-                    <div class="legend-item" onmouseenter="focusSegment(3)" onmouseleave="resetSegments()">
+                    <div class="legend-item" id="leg-3" onmouseenter="focusSegment(3)" onmouseleave="resetSegments()">
                         <div class="legend-dot" style="background-color: var(--color-3);"></div> Rondas de Feedback
                     </div>
-                    <div class="legend-item" onmouseenter="focusSegment(4)" onmouseleave="resetSegments()">
+                    <div class="legend-item" id="leg-4" onmouseenter="focusSegment(4)" onmouseleave="resetSegments()">
                         <div class="legend-dot" style="background-color: var(--color-4);"></div> Automatizaciones & Pagos
                     </div>
-                    <div class="legend-item" onmouseenter="focusSegment(5)" onmouseleave="resetSegments()">
+                    <div class="legend-item" id="leg-5" onmouseenter="focusSegment(5)" onmouseleave="resetSegments()">
                         <div class="legend-dot" style="background-color: var(--color-5);"></div> SEO, Analytics & Lanzamiento
                     </div>
                 </div>
@@ -775,9 +780,10 @@
 </footer>
 
 <script>
-    // Lógica para las pestañas
-    function openTab(evt, tabName) {
+    // Lógica para las pestañas y el cambio dinámico del título
+    function openTab(evt, tabName, titleText) {
         var i, tabcontent, tablinks;
+        
         tabcontent = document.getElementsByClassName("tab-content");
         for (i = 0; i < tabcontent.length; i++) {
             tabcontent[i].style.display = "none";
@@ -790,6 +796,10 @@
         }
 
         document.getElementById(tabName).style.display = "block";
+        
+        // Cambiar título dinámico
+        document.getElementById('dynamic-tab-title').innerText = titleText;
+
         setTimeout(() => {
             document.getElementById(tabName).classList.add("active");
         }, 10);
@@ -797,21 +807,35 @@
         evt.currentTarget.classList.add("active");
     }
 
-    // Lógica interactiva para la barra de presupuesto
+    // Lógica interactiva para la barra de presupuesto (Two-way binding)
     const progressBar = document.getElementById('main-progress-bar');
     
     function focusSegment(id) {
         progressBar.classList.add('dimmed');
+        
+        // Ilumina segmento de la barra
         const activeSegment = document.getElementById('seg-' + id);
         if(activeSegment) {
             activeSegment.classList.add('active');
+        }
+
+        // Ilumina texto de la leyenda
+        const activeLegend = document.getElementById('leg-' + id);
+        if(activeLegend) {
+            activeLegend.classList.add('active');
         }
     }
 
     function resetSegments() {
         progressBar.classList.remove('dimmed');
+        
+        // Apaga segmentos
         const segments = document.querySelectorAll('.bar-segment');
         segments.forEach(seg => seg.classList.remove('active'));
+
+        // Apaga textos
+        const legends = document.querySelectorAll('.legend-item');
+        legends.forEach(leg => leg.classList.remove('active'));
     }
 </script>
 
