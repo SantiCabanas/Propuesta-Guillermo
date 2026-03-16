@@ -6,22 +6,22 @@
     <title>Propuesta Web | Loop Development</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-color: #F4F7F6;
-            --text-main: #0F172A;
-            --text-light: #64748B;
-            --accent: #0F172A; /* Dark elegant for Loop Development */
-            --border: #E2E8F0;
+            --bg-color: #F9F9F9;
+            --text-main: #111111;
+            --text-light: #555555;
+            --accent: #000000; 
+            --border: #E5E5E5;
             --card-bg: #FFFFFF;
             
-            /* Colores barra carga (OSAKA Style adaptados a este proyecto) */
-            --color-1: #8B5CF6; /* Diseño & Estructura */
-            --color-2: #14B8A6; /* Setup Tech */
-            --color-3: #A855F7; /* Feedback */
-            --color-4: #F59E0B; /* Integraciones (Pagos, Email) */
-            --color-5: #EF4444; /* SEO & Lanzamiento */
+            /* Paleta monocromática para la barra de carga */
+            --color-1: #000000; 
+            --color-2: #333333; 
+            --color-3: #666666; 
+            --color-4: #999999; 
+            --color-5: #CCCCCC; 
         }
 
         html {
@@ -35,7 +35,7 @@
             background-color: var(--bg-color);
             margin: 0;
             padding: 0;
-            padding-top: 80px; /* Compensa el header fijo */
+            padding-top: 80px; 
         }
 
         h1, h2, h3, h4, .poppins {
@@ -48,8 +48,7 @@
             top: 0;
             left: 0;
             width: 100%;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.98);
             border-bottom: 1px solid var(--border);
             z-index: 1000;
             display: flex;
@@ -71,6 +70,7 @@
         nav {
             display: flex;
             gap: 30px;
+            align-items: center;
         }
 
         nav a {
@@ -99,7 +99,7 @@
 
         .hero h1 {
             font-size: 3rem;
-            font-weight: 800;
+            font-weight: 600; /* Semibold en lugar de bold */
             color: var(--text-main);
             margin-bottom: 15px;
             letter-spacing: -1px;
@@ -109,10 +109,10 @@
         section {
             background: var(--card-bg);
             padding: 50px;
-            border-radius: 16px;
-            box-shadow: 0 4px 25px rgba(0,0,0,0.03);
+            border-radius: 12px;
+            border: 1px solid var(--border);
             margin-bottom: 40px;
-            scroll-margin-top: 100px; /* Margen para anclas del menú */
+            scroll-margin-top: 100px; 
         }
 
         h2 {
@@ -120,7 +120,7 @@
             color: var(--text-main);
             margin-top: 0;
             margin-bottom: 30px;
-            border-bottom: 2px solid var(--border);
+            border-bottom: 1px solid var(--border);
             padding-bottom: 15px;
         }
 
@@ -145,14 +145,108 @@
         }
 
         .tech-list li {
-            background: #F8FAFC;
+            background: var(--bg-color);
             padding: 18px 20px;
             border-radius: 8px;
             margin-bottom: 12px;
             border: 1px solid var(--border);
         }
 
-        /* --- TIMELINE INTERACTIVO (HORIZONTAL) --- */
+        /* --- TABS INTERACTIVOS (ESTRUCTURA WEB) --- */
+        .tabs-wrapper {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .tabs-left {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .tabs-right {
+            flex: 2;
+            background: var(--bg-color);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 30px;
+            min-height: 250px;
+        }
+
+        .tabs-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 15px;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            padding: 15px 20px;
+            text-align: left;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-light);
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn:hover {
+            border-color: #999;
+            color: var(--text-main);
+        }
+
+        .tab-btn.active {
+            background: var(--text-main);
+            color: #FFF;
+            border-color: var(--text-main);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .tab-content ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .legal-card {
+            background: #FAFAFA;
+            border: 1px dashed #CCC;
+            padding: 25px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .legal-card h4 {
+            margin: 0 0 10px 0;
+            font-size: 1.1rem;
+        }
+
+        .legal-card p {
+            margin: 0;
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* --- TIMELINE INTERACTIVO --- */
         .timeline-wrapper {
             padding: 40px 0;
             position: relative;
@@ -163,7 +257,7 @@
             top: 50%;
             left: 5%;
             right: 5%;
-            height: 4px;
+            height: 2px;
             background: var(--border);
             transform: translateY(-50%);
             z-index: 1;
@@ -191,7 +285,7 @@
             font-size: 0.85rem;
             color: var(--text-light);
             margin-bottom: 15px;
-            height: 60px; /* Fija altura para alinear puntos */
+            height: 70px; 
             display: flex;
             align-items: flex-end;
             justify-content: center;
@@ -204,9 +298,9 @@
         }
 
         .step-dot {
-            width: 20px;
-            height: 20px;
-            background: #CBD5E1;
+            width: 16px;
+            height: 16px;
+            background: #E5E5E5;
             border-radius: 50%;
             margin: 0 auto;
             border: 4px solid var(--card-bg);
@@ -217,23 +311,23 @@
         .step:hover .step-dot {
             background: var(--accent);
             transform: scale(1.3);
-            box-shadow: 0 0 15px rgba(15, 23, 42, 0.2);
+            border-color: var(--bg-color);
         }
 
         .step-week {
             margin-top: 15px;
             font-size: 0.8rem;
-            font-weight: 700;
+            font-weight: 600;
             color: var(--text-main);
             text-transform: uppercase;
             letter-spacing: 1px;
             font-family: 'Poppins', sans-serif;
         }
 
-        /* --- TARJETA DE INVERSIÓN (OSAKA STYLE) --- */
+        /* --- TARJETA DE INVERSIÓN --- */
         .pricing-card {
             background: var(--card-bg);
-            border-radius: 16px;
+            border-radius: 12px;
             border: 1px solid var(--border);
             overflow: hidden;
             margin-top: 20px;
@@ -248,7 +342,7 @@
 
         .price-left .label {
             font-size: 0.8rem;
-            font-weight: 700;
+            font-weight: 600;
             color: var(--text-light);
             text-transform: uppercase;
             letter-spacing: 1.5px;
@@ -258,7 +352,7 @@
         .price-left .amount {
             font-family: 'Poppins', sans-serif;
             font-size: 3.5rem;
-            font-weight: 800;
+            font-weight: 700;
             color: var(--text-main);
             line-height: 1;
         }
@@ -275,14 +369,14 @@
         }
 
         .pricing-bottom {
-            background: #F8FAFC;
+            background: var(--bg-color);
             padding: 40px;
             border-top: 1px solid var(--border);
         }
 
         .pricing-bottom-title {
             font-size: 0.8rem;
-            font-weight: 700;
+            font-weight: 600;
             color: var(--text-light);
             text-transform: uppercase;
             letter-spacing: 1.5px;
@@ -291,8 +385,8 @@
 
         .progress-bar {
             display: flex;
-            height: 18px;
-            border-radius: 9px;
+            height: 12px;
+            border-radius: 6px;
             overflow: hidden;
             margin-bottom: 30px;
             cursor: pointer;
@@ -303,13 +397,8 @@
             transition: opacity 0.3s ease;
         }
 
-        .progress-bar:hover .bar-segment {
-            opacity: 0.4;
-        }
-
-        .progress-bar .bar-segment:hover {
-            opacity: 1;
-        }
+        .progress-bar:hover .bar-segment { opacity: 0.3; }
+        .progress-bar .bar-segment:hover { opacity: 1; }
 
         .legend {
             display: grid;
@@ -327,14 +416,14 @@
         }
 
         .legend-dot {
-            width: 12px;
-            height: 12px;
+            width: 10px;
+            height: 10px;
             border-radius: 50%;
             margin-right: 10px;
         }
 
         .payment-plan {
-            background: white;
+            background: var(--card-bg);
             padding: 20px;
             border-radius: 8px;
             border: 1px solid var(--border);
@@ -353,23 +442,70 @@
 
         /* --- DISCLAIMER --- */
         .disclaimer-box {
-            background: #FFF1F2;
-            border: 1px solid #FECDD3;
+            background: var(--bg-color);
+            border: 1px solid var(--border);
             border-radius: 12px;
-            padding: 30px;
+            padding: 40px;
         }
 
         .disclaimer-box h2 {
-            color: #BE123C;
-            border-bottom-color: #FECDD3;
+            border-bottom: 1px solid var(--border);
         }
-        
-        .disclaimer-box ul {
-            color: #881337;
+
+        /* --- FOOTER MAIN --- */
+        .pre-footer {
+            background: #1A1A1A;
+            color: #999;
+            padding: 40px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            border-bottom: 1px solid #333;
         }
-        
-        .disclaimer-box strong {
-            color: #9F1239;
+
+        .pre-footer .links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .pre-footer a {
+            color: #CCCCCC;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .pre-footer a:hover {
+            color: #FFFFFF;
+        }
+
+        footer {
+            background: #0B0F19; /* Fondo oscuro estilo captura */
+            color: #8892B0;
+            text-align: center;
+            padding: 60px 20px;
+            font-family: 'Inter', sans-serif;
+            position: relative;
+        }
+
+        footer p {
+            margin: 0 0 15px 0;
+            font-size: 1rem;
+            color: #CCD6F6;
+        }
+
+        footer strong {
+            color: #FFFFFF;
+            font-weight: 600;
+        }
+
+        footer .subtext {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #64FFDA; /* Un toque sutil opcional, lo dejo en gris claro para mantener la paleta */
+            color: #8892B0;
         }
     </style>
 </head>
@@ -406,25 +542,78 @@
         <h2>Tech Stack</h2>
         <p>Implementaremos un ecosistema técnico robusto, escalable y muy fácil de gestionar:</p>
         <ul class="tech-list">
-            <li><strong>1. Plataforma Base y Diseño:</strong> WordPress.org (Self-hosted) + Elementor Pro. Control total sobre el contenido y edición visual sin necesidad de código.</li>
-            <li><strong>2. Reservas y Aula Virtual:</strong> Amelia (o Integración Calendly) + Zoom + Google Calendar API. Enlaces únicos automáticos y sincronización de disponibilidad en tiempo real para evitar solapamientos.</li>
-            <li><strong>3. Ventas y Pagos (Modelo LMC):</strong> Stripe + Enlaces de Pago de Stripe. Proceso de compra directo y elegante para cada tarifa. (WooCommerce opcional solo si se venden productos físicos en el futuro).</li>
+            <li><strong>1. Plataforma Base y Diseño:</strong> WordPress.org (Self-hosted) + Elementor Pro. Control total sobre el contenido y edición visual con la ayuda de código (JavaScript & CSS).</li>
+            <li><strong>2. Calendario:</strong> Estudiaremos la integración más sencilla y rentable. Por ejemplo Amelia o Calendly para calendario y Zoom, Microsoft Teams o Google Meets para las sesiones.</li>
+            <li><strong>3. Ventas y Pagos:</strong> Enlaces de Pago de Stripe. Proceso de compra directo y seguro. (WooCommerce puede ser otra opción).</li>
             <li><strong>4. Email Marketing y Funnel:</strong> MailerLite o Mailchimp. Disparadores automáticos: Confirmación + Link Zoom &rarr; Recordatorio 24h antes &rarr; Email de seguimiento post-sesión con el enlace de pago.</li>
-            <li><strong>5. Infraestructura:</strong> Hosting especializado (SiteGround o WP Engine) + Certificado SSL (HTTPS) para máxima velocidad, copias de seguridad diarias y seguridad en pagos.</li>
+            <li><strong>5. Infraestructura:</strong> Hosting especializado (SiteGround o WP Engine) + Certificado SSL (HTTPS) para máxima velocidad, copias de seguridad diarias y seguridad.</li>
         </ul>
     </section>
 
     <section id="estructura">
         <h2>Estructura de la Web</h2>
-        <p>La web estará optimizada para guiar al usuario hacia la reserva y generar confianza:</p>
-        <ul>
-            <li><strong>Página de Inicio (Home):</strong> Foco en Prueba Social. Propuesta de valor clara + Botón "Reserva tu sesión", El problema y la solución (método de Guillermo), Sobre Nosotros, Cualificaciones, Testimonios, FAQ's, Instrucciones de reserva y PDF gratuito (Lead Magnet).</li>
-            <li><strong>Sobre Nosotros (About Us):</strong> 3-4 secciones detallando tu historia y enfoque.</li>
-            <li><strong>Cómo Funciona (How to learn):</strong> 3-4 secciones explicando el proceso, calendario con sesiones gratuitas y acceso al PDF.</li>
-            <li><strong>Por qué Meditar (Why Meditate?):</strong> Sección educativa con FAQ's específicas.</li>
-            <li><strong>Calendario / Contacto:</strong> Formulario de dudas y gestión directa de reservas.</li>
-            <li><strong>Sistema Legal & Técnico:</strong> Configuración On-site SEO, Optimización Mobile, Traducciones (ENG/ESP) y configuración de Políticas de Privacidad y Cookies.</li>
-        </ul>
+        
+        <div class="tabs-wrapper">
+            <div class="tabs-left">
+                <div class="tabs-title">Páginas (haz click para desplegar las secciones)</div>
+                <button class="tab-btn active" onclick="openTab(event, 'tab-home')">Inicio (Home)</button>
+                <button class="tab-btn" onclick="openTab(event, 'tab-about')">Sobre Nosotros</button>
+                <button class="tab-btn" onclick="openTab(event, 'tab-how')">Cómo Funciona</button>
+                <button class="tab-btn" onclick="openTab(event, 'tab-why')">Por qué Meditar</button>
+                <button class="tab-btn" onclick="openTab(event, 'tab-contact')">Calendario / Contacto</button>
+            </div>
+            
+            <div class="tabs-right">
+                <div class="tabs-title">Secciones de Página</div>
+                
+                <div id="tab-home" class="tab-content active">
+                    <ul>
+                        <li><strong>Hero Section:</strong> Propuesta de valor clara + Botón "Reserva tu sesión gratuita".</li>
+                        <li><strong>El Problema y la Solución:</strong> Introducción al método de Guillermo.</li>
+                        <li><strong>About Us:</strong> Breve introducción personal.</li>
+                        <li><strong>Cualificaciones:</strong> Autoridad y experiencia.</li>
+                        <li><strong>Prueba Social:</strong> Reviews y testimonios de alumnos.</li>
+                        <li><strong>FAQ's:</strong> Preguntas frecuentes generales.</li>
+                        <li><strong>Instrucciones:</strong> Cómo registrarse gratis en el calendario antes de comprar.</li>
+                        <li><strong>Lead Magnet:</strong> PDF de Guía de Meditación Gratuita (con Call to Action final).</li>
+                    </ul>
+                </div>
+
+                <div id="tab-about" class="tab-content">
+                    <ul>
+                        <li>3-4 secciones con imágenes detallando tu historia personal y profesional.</li>
+                        <li>Enfoque personal sobre la meditación.</li>
+                    </ul>
+                </div>
+
+                <div id="tab-how" class="tab-content">
+                    <ul>
+                        <li>3-4 secciones con imágenes explicando el proceso paso a paso.</li>
+                        <li>Integración visual del calendario con las sesiones gratuitas.</li>
+                        <li>Acceso destacado al PDF gratuito.</li>
+                    </ul>
+                </div>
+
+                <div id="tab-why" class="tab-content">
+                    <ul>
+                        <li>Sección educativa sobre los beneficios reales de la meditación.</li>
+                        <li>FAQ's específicas sobre la práctica y los resultados.</li>
+                    </ul>
+                </div>
+
+                <div id="tab-contact" class="tab-content">
+                    <ul>
+                        <li>Formulario de contacto para dudas adicionales.</li>
+                        <li>Gestión directa de disponibilidad y reservas.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="legal-card">
+            <h4 class="poppins">Sistema Legal & Técnico</h4>
+            <p>Configuración On-site SEO, Optimización Mobile, Traducciones (ENG/ESP) y configuración técnica de Políticas de Privacidad y Cookies.</p>
+        </div>
     </section>
 
     <section id="timeline">
@@ -434,7 +623,7 @@
             <div class="timeline-steps">
                 
                 <div class="step">
-                    <div class="step-desc">Arquitectura web, dominio y assets (fotos)</div>
+                    <div class="step-desc">Arquitectura web, dominio, assets (fotos) y Logo</div>
                     <div class="step-dot"></div>
                     <div class="step-week">SEM 1-2</div>
                 </div>
@@ -458,7 +647,7 @@
                 </div>
 
                 <div class="step">
-                    <div class="step-desc">SEO, automatizaciones, pagos, multi-idioma y testeo final</div>
+                    <div class="step-desc">SEO, automatizaciones, pagos, multi-idioma, testeo final y Analytics</div>
                     <div class="step-dot"></div>
                     <div class="step-week">SEM 9-11</div>
                 </div>
@@ -467,7 +656,7 @@
         </div>
     </section>
 
-    <section id="inversion" style="background: transparent; box-shadow: none; padding: 0;">
+    <section id="inversion" style="background: transparent; border: none; padding: 0;">
         <h2 style="padding-left: 20px; margin-top: 40px; border: none;">Presupuesto del Proyecto</h2>
         
         <div class="pricing-card">
@@ -494,17 +683,17 @@
                 </div>
 
                 <div class="legend">
-                    <div class="legend-item"><div class="legend-dot" style="background-color: var(--color-1);"></div> Diseño & Arquitectura</div>
+                    <div class="legend-item"><div class="legend-dot" style="background-color: var(--color-1);"></div> Diseño, Arquitectura & Logo</div>
                     <div class="legend-item"><div class="legend-dot" style="background-color: var(--color-2);"></div> Borrador & Desarrollo Base</div>
                     <div class="legend-item"><div class="legend-dot" style="background-color: var(--color-3);"></div> Rondas de Feedback</div>
-                    <div class="legend-item"><div class="legend-dot" style="background-color: var(--color-4);"></div> Automatizaciones (Stripe/Email)</div>
-                    <div class="legend-item"><div class="legend-dot" style="background-color: var(--color-5);"></div> SEO, Mobile & Lanzamiento</div>
+                    <div class="legend-item"><div class="legend-dot" style="background-color: var(--color-4);"></div> Automatizaciones & Pagos</div>
+                    <div class="legend-item"><div class="legend-dot" style="background-color: var(--color-5);"></div> SEO, Analytics & Lanzamiento</div>
                 </div>
 
                 <div class="payment-plan">
                     <h4 class="poppins">Plan de Pagos</h4>
                     <ul>
-                        <li><strong>50% al inicio:</strong> 750€ + IVA (Arranque del proyecto y Fase 1).</li>
+                        <li><strong>50% al inicio:</strong> 750€ + IVA (Arranque del proyecto).</li>
                         <li><strong>50% a la entrega:</strong> 750€ + IVA (Previo al lanzamiento final).</li>
                     </ul>
                 </div>
@@ -516,21 +705,58 @@
         <h2 class="poppins">Disclaimer & Condiciones</h2>
         <p>Para garantizar la fluidez del proyecto, es importante tener en cuenta las siguientes consideraciones sobre el alcance del mismo:</p>
         <ul>
-            <li><strong>Textos Legales:</strong> Nosotros plasmamos la estructura, pero no redactamos ni creamos las políticas legales. Lo más fácil es copiar/adaptar las de la competencia. Esto incluye:
-                <ul>
-                    <li>Política de Compras.</li>
-                    <li>Política de Devoluciones.</li>
-                    <li>Términos de Servicio & Aviso Legal.</li>
-                </ul>
-            </li>
+            <li><strong>Textos Legales:</strong> Nosotros plasmamos la estructura, pero no redactamos ni creamos las políticas legales. Lo más fácil es copiar/adaptar las de la competencia. Esto incluye: Política de Compras, Política de Devoluciones y Términos de Servicio & Aviso Legal.</li>
             <li><strong>Páginas Excluidas:</strong> Este presupuesto no incluye el desarrollo de páginas tipo blog/recursos como la página <em>"Listen, Watch & Read"</em> o la página <em>"For Meditators"</em> del London Meditation Centre.</li>
-            <li><strong>Fotografía:</strong> No incluye photoshoot profesional (el coste aproximado sería de 500€ + IVA). Os guiaremos para que empecéis con fotos hechas por vosotros.</li>
+            <li><strong>Fotografía:</strong> No incluye photoshoot profesional (el coste aproximado sería de 400€-500€ + IVA). Podríamos empezar con fotos hechas por vosotros (si conocéis a alguien con cámara profesional o con un buen iPhone), y luego actualizar la web con un photoshoot. Aunque recomendamos lanzar la web con un photoshoot profesional.</li>
             <li><strong>SEO Estratégico:</strong> No incluye un estudio avanzado de competencia SEO (ej. análisis de búsquedas en Google en España para el nicho de meditación). Sí incluye el SEO técnico básico en la web (On-site).</li>
             <li><strong>Rondas de Revisión:</strong> El proyecto incluye <strong>1 ronda de feedback (cambios) por página</strong>.</li>
             <li><strong>Dominio:</strong> Vosotros compráis el dominio, nosotros lo conectamos (gestión de DNS).</li>
         </ul>
     </section>
 </div>
+
+<div class="pre-footer">
+    <div class="logo-footer">
+        <strong class="poppins" style="color:#FFF;">Loop Development</strong>
+    </div>
+    <div class="links">
+        <a href="#">Privacidad</a>
+        <a href="#">Cookies</a>
+        <a href="#">Términos</a>
+        <a href="#">Política de Compra</a>
+        <a href="#">Devoluciones</a>
+        <a href="#">Contacto</a>
+        <a href="#">WhatsApp</a>
+    </div>
+</div>
+
+<footer>
+    <p>Propuesta preparada para <strong>Guillermo</strong> por <strong>Loop Development</strong>.</p>
+    <div class="subtext">16 de Marzo de 2026</div>
+</footer>
+
+<script>
+    function openTab(evt, tabName) {
+        // Ocultar todo el contenido de las pestañas
+        var i, tabcontent, tablinks;
+        tabcontent = document.getElementsByClassName("tab-content");
+        for (i = 0; i < tabcontent.length; i++) {
+            tabcontent[i].style.display = "none";
+            tabcontent[i].classList.remove("active");
+        }
+
+        // Quitar la clase "active" de todos los botones
+        tablinks = document.getElementsByClassName("tab-btn");
+        for (i = 0; i < tablinks.length; i++) {
+            tablinks[i].classList.remove("active");
+        }
+
+        // Mostrar la pestaña actual y añadir "active" al botón que abrió la pestaña
+        document.getElementById(tabName).style.display = "block";
+        document.getElementById(tabName).classList.add("active");
+        evt.currentTarget.classList.add("active");
+    }
+</script>
 
 </body>
 </html>
